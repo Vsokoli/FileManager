@@ -1,0 +1,43 @@
+stages:
+  - deploy
+
+variables:
+  PYTHON_PATH: "C:\\Users\\wfsapi\\AppData\\Local\\Programs\\Python\\Python313\\python.exe"
+  NSSM_PATH: "C:\\IT-Software\\nssm\\win64\\nssm.exe"
+
+deploy_repository:
+  stage: deploy
+
+  script:
+    - echo "Starting Deploy FileManager....."
+    - echo "----------------------------------------"
+    #- powershell -Command "& $env:NSSM_PATH stop wfsapi-app"
+    # If the directory doe not exist, create it
+    #- powershell -Command "if (!(Test-Path 'C:\IT-Software')) { New-Item -ItemType Directory -Path 'C:\IT-Software' }"
+    #- powershell -Command "if (!(Test-Path 'C:\IT-Software\wfsapi')) { New-Item -ItemType Directory -Path 'C:\IT-Software\wfsapi' }"
+    # Clear the directory if it exists
+    #- powershell -Command "if (Test-Path 'C:\IT-Software\wfsapi') { Remove-Item -Recurse -Force 'C:\IT-Software\wfsapi' }"
+    #- powershell -Command "New-Item -ItemType Directory -Path 'C:\IT-Software\wfsapi'"
+    # Copy the repository to the target directory
+    - echo "Sending to \datenpool-ke.druckhaus.local\FSH-DATENTRANSFER-KE\Valdrin\Git_FileManager"
+    - powershell -Command "Copy-Item -Recurse -Force -Path * -Destination '\\datenpool-ke.druckhaus.local\FSH-DATENTRANSFER-KE\Valdrin\Git_FileManager'"
+    #- echo "Sending to \\sv-switch-05\IT-Software\GitlabTools\Valdrin"
+    #- powershell -Command "Copy-Item -Recurse -Force -Path * -Destination '\\sv-switch-05\IT-Software\GitlabTools\Valdrin'"
+   # - echo "Sending to \\\sv-switch-05\IT-Software\GitlabTools\Andras"
+    #- powershell -Command "Copy-Item -Recurse -Force -Path * -Destination '\\sv-switch-05\IT-Software\GitlabTools\Andras'"
+    #COMMAND TO REMOVE FILES
+    #- powershell -Command "robocopy . '\\sv-switch-07\SwitchRessources_sv-switch-07\scripts\GitScripts' /MIR /Z /R:3 /W:5"
+
+    # Configure environment variabless
+    #- echo "Configuring environment variables..."
+    #- powershell -Command "Set-Location -Path 'C:\IT-Software\wfsapi'"
+    #- powershell -Command "if (Test-Path 'venv') { Remove-Item -Recurse -Force 'venv' }"
+    #- cd C:\IT-Software\wfsapi
+    #- powershell -Command "& $env:PYTHON_PATH -m venv venv"
+    # Install dependencies
+    #- echo "Installing dependencies..."
+    #- powershell -Command "& 'C:\IT-Software\wfsapi\venv\Scripts\pip.exe' install -r requirements.txt"
+    #- powershell -Command "& $env:NSSM_PATH start wfsapi-app"
+  only:
+    - main
+  allow_failure: false
